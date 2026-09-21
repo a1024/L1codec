@@ -900,16 +900,21 @@ static void enc_hist2stats(int *hist, rANS_SIMD_SymInfo *syminfo, uint64_t *bypa
 	{
 		for(ks=0;ks<256;++ks)
 		{
-			int freq=hist[ks];
-			if(freq==(1<<PROBBITS))
+			if(!hist[ks])//add any symbol
 			{
-				--freq;
-				if(!ks)
-					++hist[ks+1];
-				else
-					++hist[ks-1];
+				hist[ks]=1;
 				break;
 			}
+			//int freq=hist[ks];
+			//if(freq==(1<<PROBBITS))
+			//{
+			//	--freq;
+			//	if(!ks)
+			//		++hist[ks+1];
+			//	else
+			//		++hist[ks-1];
+			//	break;
+			//}
 		}
 		count=2;
 	}

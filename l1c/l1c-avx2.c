@@ -2688,7 +2688,7 @@ int codec_l1_avx2(int argc, char **argv)
 		//normalize/integrate hists
 		for(int kc=0;kc<nctx;++kc)
 			enc_hist2stats(hists+(ptrdiff_t)256*kc, syminfo+(ptrdiff_t)256*kc, &bypassmask, kc, 0, 0);
-			
+
 		if(xremw||yremh)//encode remainder
 		{
 			uint32_t state=1<<(RANS_STATE_BITS-RANS_RENORM_BITS);
