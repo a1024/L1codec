@@ -916,6 +916,7 @@ static void enc_hist2stats(int *hist, rANS_SIMD_SymInfo *syminfo, uint64_t *bypa
 			//	break;
 			//}
 		}
+		++sum;
 		count=2;
 	}
 	{
