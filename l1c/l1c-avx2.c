@@ -30,7 +30,7 @@
 //	#define CFL_CTX
 	#define GATHER_CTX
 	#define SSSE3_BITSTREAM
-//	#define MIX5
+	#define MIX5
 //	#define ANALYSIS_GRAD
 	#define ANALYSIS_GRID
 	#define ENABLE_RCT_EXTENSION
@@ -1469,10 +1469,10 @@ int codec_l1_avx2(int argc, char **argv)
 					L1preds[3*3+1]=_mm256_load_si256((__m256i*)rows[1]+0+(1+1*NCH)*NROWS*NVAL);
 					L1preds[3*3+2]=_mm256_load_si256((__m256i*)rows[1]+0+(2+1*NCH)*NROWS*NVAL);
 #ifdef MIX5
-					//cW
-					L1preds[4*3+0]=cW[0];
-					L1preds[4*3+1]=cW[1];
-					L1preds[4*3+2]=cW[2];
+					//NNN+cW
+					L1preds[4*3+0]=_mm256_add_epi16(_mm256_load_si256((__m256i*)rows[3]+0+(0+0*NCH)*NROWS*NVAL), cW[0]);
+					L1preds[4*3+1]=_mm256_add_epi16(_mm256_load_si256((__m256i*)rows[3]+0+(1+0*NCH)*NROWS*NVAL), cW[1]);
+					L1preds[4*3+2]=_mm256_add_epi16(_mm256_load_si256((__m256i*)rows[3]+0+(2+0*NCH)*NROWS*NVAL), cW[2]);
 #endif
 
 					//mix

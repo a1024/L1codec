@@ -33,7 +33,7 @@
 //	#define ANS_VAL			//DEBUG
 #endif
 
-//	#define MIX5
+	#define MIX5
 //	#define ANALYSIS_GRAD
 	#define ANALYSIS_GRID
 	#define ENABLE_RCT_EXTENSION
@@ -1561,12 +1561,12 @@ int codec_l1_sse41(int argc, char **argv)
 					L1preds[3*6+5]=_mm_load_si128((__m128i*)rows[1]+5+(0+1*NROWS*NVAL)*NREG*NCH);
 #ifdef MIX5
 					//cW
-					L1preds[4*6+0]=cW[0];
-					L1preds[4*6+1]=cW[1];
-					L1preds[4*6+2]=cW[2];
-					L1preds[4*6+3]=cW[3];
-					L1preds[4*6+4]=cW[4];
-					L1preds[4*6+5]=cW[5];
+					L1preds[4*6+0]=_mm_add_epi16(cW[0], _mm_load_si128((__m128i*)rows[3]+0+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+1]=_mm_add_epi16(cW[1], _mm_load_si128((__m128i*)rows[3]+1+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+2]=_mm_add_epi16(cW[2], _mm_load_si128((__m128i*)rows[3]+2+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+3]=_mm_add_epi16(cW[3], _mm_load_si128((__m128i*)rows[3]+3+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+4]=_mm_add_epi16(cW[4], _mm_load_si128((__m128i*)rows[3]+4+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+5]=_mm_add_epi16(cW[5], _mm_load_si128((__m128i*)rows[3]+5+(0+0*NROWS*NVAL)*NREG*NCH));
 #endif
 
 

@@ -25,7 +25,7 @@
 //	#define ANS_VAL			//DEBUG
 #endif
 
-//	#define MIX5
+	#define MIX5
 	#define ENABLE_RCT_EXTENSION
 	#define INTERLEAVESIMD
 
@@ -1072,7 +1072,7 @@ int codec_l1_port(int argc, char **argv)
 						L1preds[2*3*NLANES+k]=2*N-rows[2][k+0*NROWS*NVAL];
 						L1preds[3*3*NLANES+k]=rows[1][k+1*NROWS*NVAL];
 #ifdef MIX5
-						L1preds[4*3*NLANES+k]=cW[k];
+						L1preds[4*3*NLANES+k]=cW[k]+rows[3][k+0*NROWS*NVAL];
 #endif
 					}
 					for(int k=0;k<3*NLANES;++k)

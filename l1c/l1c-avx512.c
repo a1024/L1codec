@@ -28,7 +28,7 @@
 //	#define ANS_VAL			//DEBUG
 #endif
 
-//	#define MIX5
+	#define MIX5
 //	#define ANALYSIS_GRAD
 //	#define USE_L2			//bad
 	#define ENABLE_RCT_EXTENSION
@@ -1340,12 +1340,12 @@ int codec_l1_avx512(int argc, char **argv)
 					L1preds[3*6+5]=_mm512_load_si512((__m512i*)rows[1]+5+(0+1*NROWS*NVAL)*NREG*NCH);
 #ifdef MIX5
 					//cW
-					L1preds[4*6+0]=cW[0];
-					L1preds[4*6+1]=cW[1];
-					L1preds[4*6+2]=cW[2];
-					L1preds[4*6+3]=cW[3];
-					L1preds[4*6+4]=cW[4];
-					L1preds[4*6+5]=cW[5];
+					L1preds[4*6+0]=_mm512_add_epi16(cW[0], _mm512_load_si512((__m512i*)rows[3]+0+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+1]=_mm512_add_epi16(cW[1], _mm512_load_si512((__m512i*)rows[3]+1+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+2]=_mm512_add_epi16(cW[2], _mm512_load_si512((__m512i*)rows[3]+2+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+3]=_mm512_add_epi16(cW[3], _mm512_load_si512((__m512i*)rows[3]+3+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+4]=_mm512_add_epi16(cW[4], _mm512_load_si512((__m512i*)rows[3]+4+(0+0*NROWS*NVAL)*NREG*NCH));
+					L1preds[4*6+5]=_mm512_add_epi16(cW[5], _mm512_load_si512((__m512i*)rows[3]+5+(0+0*NROWS*NVAL)*NREG*NCH));
 #endif
 
 					//mix
